@@ -10,6 +10,16 @@ dist/
 *.mov
 *.gif
 
+# Next.js web preview + render API
+.next/
+next-env.d.ts
+.vercel/
+.env*.local
+*.tsbuildinfo
+
+# Remotion bundle built for Vercel Sandbox renders (see create-snapshot.ts)
+.remotion/
+
 # Agent configs (created by skills installer for other AI tools)
 .codebuddy/
 .commandcode/
@@ -36,3 +46,9 @@ dist/
 
 # Claude Code (may store credentials, auth tokens, or private artifacts)
 .claude/
+
+# Agent skill installs (local tooling, not project code)
+.agents/
+agent/
+skills/
+.omc/

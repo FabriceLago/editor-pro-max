@@ -571,6 +571,28 @@ const data = useSilenceSegments("silence.json");
 | `scripts/detect-silence.ts` | video path | `public/silence.json` | Find speech/silence segments |
 | `scripts/remove-bg.ts` | image path | `*-nobg.png` | AI background removal |
 
+## Deploying to Vercel
+
+A Next.js app lives alongside the Studio/CLI workflow, unaffected by it:
+
+- `app/page.tsx` — a `@remotion/player` preview with a composition picker (mirrors `src/Root.tsx`'s registrations; update both when adding a composition).
+- `app/api/render/route.ts` — renders on demand in a [Vercel Sandbox](https://remotion.dev/docs/vercel-sandbox) and stores the MP4 in Vercel Blob.
+
+Local Remotion Studio/render commands (`npm run dev`, `npm run render`, etc.) are untouched by this.
+
+**One-time setup:**
+1. Deploy this repo to Vercel once (Root Directory = repo root, framework auto-detected as Next.js).
+2. In the Vercel dashboard: Storage → Create → Blob, attach it to the project. This makes `BLOB_READ_WRITE_TOKEN` available to the build and to `/api/render`.
+3. Redeploy — `vercel.json`'s build command (`npm run web:build && npm run create-snapshot`) will now succeed; `create-snapshot` needs the Blob token to cache a Sandbox snapshot at build time.
+
+**Local dev against Sandbox rendering:**
+```bash
+vercel login
+vercel link         # if not already linked
+vercel env pull .env.local
+npm run web:dev
+```
+
 ## Editing Utilities (`src/utils/editing.ts`)
 
 ```tsx

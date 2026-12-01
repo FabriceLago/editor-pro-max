@@ -11,5 +11,16 @@
     "forceConsistentCasingInFileNames": true,
     "noUnusedLocals": true
   },
-  "exclude": ["remotion.config.ts", "skills", ".agents", "agent"]
+  "exclude": [
+    "remotion.config.ts",
+    "skills",
+    ".agents",
+    "agent",
+    "app",
+    "create-snapshot.ts",
+    "next.config.js",
+    "next-env.d.ts",
+    ".next",
+    ".remotion"
+  ]
 }
